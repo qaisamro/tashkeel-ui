@@ -1,0 +1,275 @@
+/*
+ * Tashkeel UI — stylesheet.
+ * Logical properties only (inline-start/end, block-start/end), so the
+ * same CSS serves dir="rtl" and dir="ltr" with no overrides.
+ * Dark mode: set data-theme="dark" on <html> or any ancestor.
+ */
+
+:root {
+  --tk-bg: #f6f7f9;
+  --tk-surface: #ffffff;
+  --tk-surface-muted: #eef1f5;
+  --tk-text: #16202e;
+  --tk-text-muted: #5b6b7f;
+  --tk-border: #dde3ec;
+  --tk-primary: #0e7a6d;
+  --tk-primary-strong: #0a5f54;
+  --tk-primary-soft: #e0f2ef;
+  --tk-danger: #c0392b;
+  --tk-danger-soft: #fdecea;
+  --tk-warning: #9a6a00;
+  --tk-warning-soft: #fff4d6;
+  --tk-success: #177245;
+  --tk-success-soft: #e2f4e8;
+  --tk-info: #1d5fae;
+  --tk-info-soft: #e3eefb;
+  --tk-radius: 14px;
+  --tk-radius-sm: 9px;
+  --tk-shadow: 0 1px 2px rgb(16 32 46 / 0.06), 0 8px 24px rgb(16 32 46 / 0.06);
+  --tk-focus: 0 0 0 3px rgb(14 122 109 / 0.35);
+  --tk-font: "Segoe UI", "Noto Kufi Arabic", "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif;
+}
+
+[data-theme="dark"] {
+  --tk-bg: #0d141d;
+  --tk-surface: #16202e;
+  --tk-surface-muted: #1d2a3b;
+  --tk-text: #edf2f8;
+  --tk-text-muted: #9db0c5;
+  --tk-border: #2a3a4f;
+  --tk-primary: #1fbfa8;
+  --tk-primary-strong: #17a08c;
+  --tk-primary-soft: #123a35;
+  --tk-danger: #ff8a7a;
+  --tk-danger-soft: #3d1d18;
+  --tk-warning: #ffd166;
+  --tk-warning-soft: #3a2f10;
+  --tk-success: #5fd598;
+  --tk-success-soft: #123526;
+  --tk-info: #7ab5f5;
+  --tk-info-soft: #16324f;
+  --tk-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
+}
+
+/* ---------- Buttons ---------- */
+.tk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--tk-font);
+  font-weight: 600;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  border-radius: var(--tk-radius-sm);
+  cursor: pointer;
+  padding-block: 0.6rem;
+  padding-inline: 1.1rem;
+  font-size: 0.95rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+}
+.tk-btn:active { transform: translateY(1px); }
+.tk-btn:focus-visible { outline: none; box-shadow: var(--tk-focus); }
+.tk-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+.tk-btn--sm { padding-block: 0.4rem; padding-inline: 0.8rem; font-size: 0.85rem; }
+.tk-btn--lg { padding-block: 0.8rem; padding-inline: 1.5rem; font-size: 1.05rem; }
+.tk-btn--primary { background: var(--tk-primary); color: #fff; }
+.tk-btn--primary:hover:not(:disabled) { background: var(--tk-primary-strong); }
+.tk-btn--secondary { background: var(--tk-surface); color: var(--tk-text); border-color: var(--tk-border); }
+.tk-btn--secondary:hover:not(:disabled) { background: var(--tk-surface-muted); }
+.tk-btn--ghost { background: transparent; color: var(--tk-primary); }
+.tk-btn--ghost:hover:not(:disabled) { background: var(--tk-primary-soft); }
+.tk-btn--danger { background: var(--tk-danger); color: #fff; }
+[data-theme="dark"] .tk-btn--danger { color: #2a0f0b; }
+
+.tk-spinner {
+  inline-size: 1em;
+  block-size: 1em;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-block-start-color: transparent;
+  animation: tk-spin 0.7s linear infinite;
+}
+@keyframes tk-spin { to { transform: rotate(360deg); } }
+
+/* ---------- Card ---------- */
+.tk-card {
+  background: var(--tk-surface);
+  color: var(--tk-text);
+  border: 1px solid var(--tk-border);
+  border-radius: var(--tk-radius);
+  box-shadow: var(--tk-shadow);
+  overflow: hidden;
+}
+.tk-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1rem 0.5rem;
+  padding-inline: 1.25rem;
+}
+.tk-card__title { margin: 0; font-size: 1.05rem; font-weight: 700; }
+.tk-card__subtitle { margin-block: 0.25rem 0; color: var(--tk-text-muted); font-size: 0.88rem; }
+.tk-card__actions { margin-inline-start: auto; display: flex; gap: 0.5rem; }
+.tk-card__body { padding-block: 0.75rem 1.25rem; padding-inline: 1.25rem; }
+.tk-card__footer {
+  padding-block: 0.85rem;
+  padding-inline: 1.25rem;
+  border-block-start: 1px solid var(--tk-border);
+  background: var(--tk-surface-muted);
+}
+
+/* ---------- Stat ---------- */
+.tk-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  background: var(--tk-surface);
+  color: var(--tk-text);
+  border: 1px solid var(--tk-border);
+  border-radius: var(--tk-radius);
+  box-shadow: var(--tk-shadow);
+  padding-block: 1rem;
+  padding-inline: 1.25rem;
+  border-inline-start: 4px solid var(--tk-primary);
+}
+.tk-stat__label { color: var(--tk-text-muted); font-size: 0.85rem; font-weight: 600; }
+.tk-stat__value { font-size: 1.7rem; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.tk-stat__delta { font-size: 0.85rem; font-weight: 700; }
+.tk-stat__delta--up { color: var(--tk-success); }
+.tk-stat__delta--down { color: var(--tk-danger); }
+.tk-stat__delta--neutral { color: var(--tk-text-muted); }
+.tk-stat__hint { color: var(--tk-text-muted); font-size: 0.8rem; }
+
+/* ---------- Forms ---------- */
+.tk-field { display: flex; flex-direction: column; gap: 0.4rem; margin-block-end: 1rem; }
+.tk-field__label { font-weight: 600; font-size: 0.9rem; color: var(--tk-text); }
+.tk-field__required { color: var(--tk-danger); }
+.tk-field__hint { margin: 0; color: var(--tk-text-muted); font-size: 0.82rem; }
+.tk-field__error { margin: 0; color: var(--tk-danger); font-size: 0.82rem; font-weight: 600; }
+
+.tk-input,
+.tk-select,
+.tk-textarea {
+  font-family: var(--tk-font);
+  font-size: 0.95rem;
+  color: var(--tk-text);
+  background: var(--tk-surface);
+  border: 1px solid var(--tk-border);
+  border-radius: var(--tk-radius-sm);
+  padding-block: 0.6rem;
+  padding-inline: 0.85rem;
+  inline-size: 100%;
+  box-sizing: border-box;
+  text-align: start;
+}
+.tk-input:focus,
+.tk-select:focus,
+.tk-textarea:focus { outline: none; border-color: var(--tk-primary); box-shadow: var(--tk-focus); }
+.tk-field--error .tk-input,
+.tk-field--error .tk-select,
+.tk-field--error .tk-textarea { border-color: var(--tk-danger); }
+/* Phone numbers and codes read left-to-right even inside RTL forms. */
+.tk-input[dir="ltr"] { text-align: end; unicode-bidi: plaintext; }
+
+/* ---------- Table ---------- */
+.tk-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--tk-border);
+  border-radius: var(--tk-radius);
+  background: var(--tk-surface);
+}
+.tk-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-family: var(--tk-font);
+  color: var(--tk-text);
+  font-size: 0.92rem;
+}
+.tk-table__caption {
+  text-align: start;
+  font-weight: 700;
+  padding-block: 0.85rem;
+  padding-inline: 1rem;
+}
+.tk-table th,
+.tk-table td {
+  padding-block: 0.7rem;
+  padding-inline: 1rem;
+  text-align: start;
+  border-block-end: 1px solid var(--tk-border);
+  vertical-align: middle;
+}
+.tk-table thead th {
+  background: var(--tk-surface-muted);
+  color: var(--tk-text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  position: sticky;
+  inset-block-start: 0;
+}
+.tk-table tbody tr:last-child td { border-block-end: none; }
+.tk-table tbody tr:hover { background: var(--tk-surface-muted); }
+.tk-table__empty { text-align: center; color: var(--tk-text-muted); padding-block: 2rem; }
+.tk-align-start { text-align: start !important; }
+.tk-align-center { text-align: center !important; }
+.tk-align-end { text-align: end !important; font-variant-numeric: tabular-nums; }
+
+/* ---------- Badge ---------- */
+.tk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding-block: 0.18rem;
+  padding-inline: 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.5;
+  background: var(--tk-surface-muted);
+  color: var(--tk-text-muted);
+}
+.tk-badge--primary { background: var(--tk-primary-soft); color: var(--tk-primary-strong); }
+[data-theme="dark"] .tk-badge--primary { color: var(--tk-primary); }
+.tk-badge--success { background: var(--tk-success-soft); color: var(--tk-success); }
+.tk-badge--warning { background: var(--tk-warning-soft); color: var(--tk-warning); }
+.tk-badge--danger { background: var(--tk-danger-soft); color: var(--tk-danger); }
+.tk-badge--info { background: var(--tk-info-soft); color: var(--tk-info); }
+
+/* ---------- Alert ---------- */
+.tk-alert {
+  border: 1px solid var(--tk-border);
+  border-inline-start: 4px solid var(--tk-info);
+  background: var(--tk-info-soft);
+  color: var(--tk-text);
+  border-radius: var(--tk-radius-sm);
+  padding-block: 0.85rem;
+  padding-inline: 1rem;
+  margin-block-end: 1rem;
+}
+.tk-alert__title { display: block; margin-block-end: 0.25rem; }
+.tk-alert--success { background: var(--tk-success-soft); border-inline-start-color: var(--tk-success); }
+.tk-alert--warning { background: var(--tk-warning-soft); border-inline-start-color: var(--tk-warning); }
+.tk-alert--danger { background: var(--tk-danger-soft); border-inline-start-color: var(--tk-danger); }
+
+/* ---------- Empty state ---------- */
+.tk-empty {
+  text-align: center;
+  padding-block: 2.5rem;
+  padding-inline: 1.5rem;
+  color: var(--tk-text-muted);
+  border: 1.5px dashed var(--tk-border);
+  border-radius: var(--tk-radius);
+  background: var(--tk-surface);
+}
+.tk-empty__mark { font-size: 2rem; color: var(--tk-primary); line-height: 1; }
+.tk-empty__title { margin-block: 0.75rem 0.35rem; color: var(--tk-text); font-size: 1.05rem; }
+.tk-empty__description { margin: 0 auto; max-inline-size: 42ch; font-size: 0.9rem; }
+.tk-empty__action { margin-block-start: 1.1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tk-btn { transition: none; }
+  .tk-spinner { animation-duration: 2s; }
+}

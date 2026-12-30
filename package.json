@@ -1,0 +1,68 @@
+{
+  "author": "Qais Ahmad Amro",
+  "bugs": {
+    "url": "https://github.com/qaisamro/tashkeel-ui/issues"
+  },
+  "description": "Arabic-first React UI toolkit: RTL-safe components, Palestinian phone formatting, ILS/JOD/USD money, and Arabic pluralization. Zero runtime dependencies.",
+  "engines": {
+    "node": ">=18"
+  },
+  "exports": {
+    ".": {
+      "import": "./src/index.js",
+      "types": "./src/index.d.ts"
+    },
+    "./package.json": "./package.json",
+    "./styles.css": "./src/tashkeel.css",
+    "./utils": {
+      "import": "./src/utils.js",
+      "types": "./src/index.d.ts"
+    }
+  },
+  "files": [
+    "src",
+    "demo",
+    "docs",
+    "README.md",
+    "README.ar.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "homepage": "https://github.com/qaisamro/tashkeel-ui",
+  "keywords": [
+    "react",
+    "arabic",
+    "rtl",
+    "ui",
+    "design-system",
+    "i18n",
+    "palestine",
+    "accessibility"
+  ],
+  "license": "MIT",
+  "main": "./src/index.js",
+  "name": "tashkeel-ui",
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qaisamro/tashkeel-ui.git"
+  },
+  "scripts": {
+    "check": "node --check src/utils.js && node --check src/components.js && node --check src/index.js && node --check test/utils.test.js",
+    "demo": "python3 -m http.server 4173",
+    "test": "node --test"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "type": "module",
+  "types": "./src/index.d.ts",
+  "version": "0.1.0"
+}
