@@ -6,7 +6,7 @@
 
 Most UI libraries treat Arabic as a translation layer bolted onto an LTR design. Tashkeel starts from the other end: Arabic typography, right-to-left layout, Latin-or-Arabic-Indic digits, and the everyday formats of Palestinian and Levantine products (shekel prices, `059-…` mobile numbers, cash-on-delivery statuses) are the defaults, not options.
 
-[العربية](README.ar.md) · [Live demo](demo/index.html) · [Architecture](docs/architecture.md)
+[العربية](README.ar.md) · [Live demo](https://qaisamro.github.io/tashkeel-ui/demo/) · [Architecture](docs/architecture.md)
 
 ## Why Tashkeel?
 
@@ -67,7 +67,7 @@ export function Orders() {
 | `Alert` | Inline message | `tone` (info/success/warning/danger), `title` |
 | `EmptyState` | Zero-data placeholder | `title`, `description`, `action` |
 
-Plain CSS classes (`tk-btn`, `tk-card`, `tk-table`, `tk-input`, …) are also available if you don't use React — the [demo](demo/index.html) is pure HTML + the stylesheet.
+Plain CSS classes (`tk-btn`, `tk-card`, `tk-table`, `tk-input`, …) are also available if you don't use React — the [demo](https://qaisamro.github.io/tashkeel-ui/demo/) is pure HTML + the stylesheet.
 
 ## Utilities
 
